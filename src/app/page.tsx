@@ -4,6 +4,8 @@ import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Building2, CreditCard, Loader2, Tag } from 'lucide-react';
 import { useAuth } from '@/features/auth/hooks/use-auth';
+import { hasRecoveryUrlPayload } from '@/features/auth/api/recovery-session';
+import { AUTH_ROUTES } from '@/features/auth/constants/auth.constants';
 import { AdminHeader } from '@/components/layout/admin-header';
 import { KpiSummary } from '@/features/dashboard/components/kpi-summary';
 import { TenantTable } from '@/features/tenants/components/tenant-table';
@@ -147,10 +149,17 @@ function AdminDashboardContent() {
     return { total, active, trialing, expiringSoon, totalRevenueInr };
   }, [tenants, payments]);
 
-  // Auth gatekeeper
+  // Auth gatekeeper (preserve recovery tokens if Supabase Site URL points to /)
   useEffect(() => {
+    if (hasRecoveryUrlPayload(window.location.search, window.location.hash)) {
+      router.replace(
+        `${AUTH_ROUTES.RESET_PASSWORD}${window.location.search}${window.location.hash}`,
+      );
+      return;
+    }
+
     if (!authLoading && !isAuthenticated) {
-      router.push('/login');
+      router.push(AUTH_ROUTES.LOGIN);
     }
   }, [authLoading, isAuthenticated, router]);
 

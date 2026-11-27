@@ -1,4 +1,5 @@
 import { createBrowserClient } from '@supabase/ssr';
+import { ADMIN_AUTH_COOKIE_NAME } from '@/features/auth/constants/auth.constants';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -10,7 +11,7 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 export function createSupabaseBrowserClient() {
   return createBrowserClient(supabaseUrl, supabaseAnonKey, {
     cookieOptions: {
-      name: 'sb-admin-auth-token',
+      name: ADMIN_AUTH_COOKIE_NAME,
     },
   });
 }
