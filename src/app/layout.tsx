@@ -1,28 +1,21 @@
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
+import { AuthProvider } from '@/providers/auth-provider';
+import { QueryProvider } from '@/providers/query-provider';
 import './globals.css';
-import { QueryProvider } from '@/components/providers/query-provider';
-import { ToastProvider } from '@/components/ui/toast';
 
 export const metadata: Metadata = {
-  title: 'Pathiq Super Admin — Platform Governance & Billing Cockpit',
-  description:
-    'Mission control panel for Pathiq diagnostic laboratory operating system. Tenant directories, offline UTR verification, and revenue management.',
+  title: 'Pathiq Admin',
+  description: 'Labs, payments and plans.',
+  robots: { index: false, follow: false },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        suppressHydrationWarning
-        className="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-teal-600 selection:text-white"
-      >
+      <body className="min-h-screen bg-background text-foreground antialiased" suppressHydrationWarning>
         <QueryProvider>
-          <ToastProvider>{children}</ToastProvider>
+          <AuthProvider>{children}</AuthProvider>
         </QueryProvider>
       </body>
     </html>
