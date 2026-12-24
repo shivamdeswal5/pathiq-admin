@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Building2, CreditCard, LogOut, Tag } from 'lucide-react';
+import { Building2, CreditCard, LogOut, Tag, TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useSignOut } from '@/features/auth/sign-out/use-sign-out';
 import { cn } from '@/lib/utils';
@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: '/', label: 'Labs', icon: Building2 },
   { href: '/payments', label: 'Payments', icon: CreditCard },
   { href: '/plans', label: 'Plans', icon: Tag },
+  { href: '/faults', label: 'Faults', icon: TriangleAlert },
 ];
 
 interface AdminHeaderProps {
